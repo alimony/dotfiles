@@ -139,5 +139,9 @@ export PATH="$PATH:/Users/markus/.bifrost/bin"
 # Activate mise, which manages tool versions for the GitLab Development Kit (GDK).
 # Keep this last, so the versions it selects come before everything else in `$PATH`.
 if command -v mise &> /dev/null; then
-	eval "$(mise activate bash)";
+	if [ -n "$ZSH_VERSION" ]; then
+		eval "$(mise activate zsh)";
+	else
+		eval "$(mise activate bash)";
+	fi;
 fi;
