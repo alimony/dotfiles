@@ -106,7 +106,9 @@ _scarb() {
   _scarb "$@"
 }
 
-complete -o default -F _scarb scarb
+if [ -n "$BASH_VERSION" ]; then
+  complete -o default -F _scarb scarb
+fi
 # END SCARB COMPLETIONS
 
 # BEGIN FOUNDRY COMPLETIONS
@@ -126,8 +128,10 @@ _sncast() {
   _sncast "$@"
 }
 
-complete -o default -F _snforge snforge
-complete -o default -F _sncast sncast
+if [ -n "$BASH_VERSION" ]; then
+  complete -o default -F _snforge snforge
+  complete -o default -F _sncast sncast
+fi
 # END FOUNDRY COMPLETIONS
 
 export PATH="$PATH:/Users/markus/.bifrost/bin"
