@@ -60,3 +60,5 @@ fi;
 
 # Stop @stripe/link-cli's npm postinstall from running `npx skills add -g`, which installs agent skills into ~/.claude/skills.
 export LINK_CLI_SKIP_SKILL_INSTALL='1';
+
+export SSH_AUTH_SOCK=~/.1password/agent.sock
